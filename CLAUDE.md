@@ -57,7 +57,17 @@ For anything visible, also run the app and look at the page in a browser.
 
 ## Shipping
 
-If the GitHub repo is connected to Vercel, a push to `main` deploys to
-production. Work on a branch and check its preview deployment first, then merge.
+The site is hosted on Vercel and is normally published straight from this
+folder: `npx vercel login` once, then `npx vercel deploy --prod`. The folder is
+linked to the existing Vercel project via `.vercel/project.json` (if it's
+missing, run `npx vercel link` and pick the existing project — never create a
+new one). A production deploy replaces the live site immediately and there is no
+review step, so **get the owner's OK before deploying**, and run the full
+definition of done first. If the repo is also connected to GitHub/Vercel, a push
+to `main` deploys instead — use a branch and its preview first.
+
+Before making changes in a folder that has no Git history, run `git init` and
+commit the starting state so every change can be undone.
+
 After any deploy that touches PDFs, open a progress report and click Download
 PDF to confirm it still works.

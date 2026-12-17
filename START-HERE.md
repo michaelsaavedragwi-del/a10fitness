@@ -30,6 +30,16 @@ for you. This page gets you from "I just unzipped this" to "Claude is helping me
 From then on, just tell Claude what you want changed in normal words, like
 "add a column to the roster showing each athlete's last test date".
 
+## 4. Set up an undo button (one time, do this before any changes)
+
+Paste this to Claude:
+
+> Please set up Git in this folder and save the current state as a starting
+> point, so I can undo any change I don't like.
+
+After that you can always say "undo that last change" or "put it back the way it
+was this morning".
+
 ## What you need from Michael first
 
 Claude will ask for these. They're secret, so ask Michael to send them through a
@@ -37,7 +47,20 @@ password manager (not email or text):
 
 - the connection details for a **test copy of the database** (not the live one),
 - the **Hawkin API key** (only needed to try the sync),
-- access to the GitHub repo, so changes you make can be saved and published.
+- the **Vercel login** (the account that hosts the website), so you can publish.
+
+## Publishing your changes to the real website
+
+The website is hosted on Vercel, and this folder is already set up to publish
+to it. When you're happy with a change, paste:
+
+> Please run all the project's checks, and if they all pass, publish this to the
+> live website with Vercel.
+
+The first time, Claude will ask you to sign in to Vercel — follow its steps.
+**Publishing replaces the live site right away**, so check with Michael first.
+If something goes wrong after publishing, tell Claude "undo my last change and
+publish again".
 
 ## Ground rules
 
