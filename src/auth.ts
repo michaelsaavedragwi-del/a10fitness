@@ -31,6 +31,7 @@ export const { handlers, signIn, signOut, auth, unstable_update: updateSession }
           name: user.name,
           role: user.role,
           mustChangePassword: user.mustChangePassword,
+          tokenVersion: user.tokenVersion,
         };
       },
     }),
@@ -41,9 +42,11 @@ export const { handlers, signIn, signOut, auth, unstable_update: updateSession }
         token.id = user.id;
         token.role = user.role;
         token.mustChangePassword = user.mustChangePassword;
+        token.tokenVersion = user.tokenVersion;
       }
-      if (trigger === "update" && session?.user?.mustChangePassword !== undefined) {
-        token.mustChangePassword = session.user.mustChangePassword;
+      if (trigger === "update") {
+        if (session?.user?.mustChangePassword !== undefined) token.mustChangePassword = session.user.mustChangePassword;
+        if (session?.user?.tokenVersion !== undefined) token.tokenVersion = session.user.tokenVersion;
       }
       return token;
     },
@@ -51,6 +54,7 @@ export const { handlers, signIn, signOut, auth, unstable_update: updateSession }
       session.user.id = token.id;
       session.user.role = token.role;
       session.user.mustChangePassword = token.mustChangePassword;
+      session.user.tokenVersion = token.tokenVersion ?? 0;
       return session;
     },
   },

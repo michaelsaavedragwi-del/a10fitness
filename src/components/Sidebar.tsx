@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { auth } from "@/auth";
 import { SidebarNav } from "./SidebarNav";
 import { SignOutButton } from "./SignOutButton";
@@ -15,9 +16,9 @@ export async function Sidebar() {
       </div>
       <SidebarNav isOwner={isOwner} />
       <div className="sidebar-user">
-        <span>
+        <Link href="/account">
           {session.user.name} · {session.user.role}
-        </span>
+        </Link>
         <SignOutButton />
       </div>
     </div>

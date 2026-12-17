@@ -15,6 +15,7 @@ model User {
   passwordHash       String
   role               String   @default("coach") // "owner" (full edit) or "coach" (view only)
   mustChangePassword Boolean  @default(true)
+  tokenVersion       Int      @default(0) // bumped on an admin password reset so every session issued before it stops working
   createdAt          DateTime @default(now())
   updatedAt          DateTime @updatedAt
 }

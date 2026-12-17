@@ -25,6 +25,11 @@ export function SidebarNav({ isOwner }: { isOwner: boolean }) {
           Sync
         </Link>
       )}
+      {isOwner && (
+        <Link href="/staff" className={pathname === "/staff" ? "active" : ""}>
+          Staff
+        </Link>
+      )}
     </nav>
   );
 }

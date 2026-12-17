@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { auth } from "@/auth";
 
 const OWNER_ONLY_ROUTES = [
+  /^\/staff$/,
   /^\/athletes\/new$/,
   /^\/athletes\/[^/]+\/edit$/,
   /^\/athletes\/[^/]+\/tests\/new$/,
