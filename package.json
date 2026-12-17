@@ -15,7 +15,7 @@
     "@prisma/client": "^6.19.3",
     "@sparticuz/chromium": "^149.0.0",
     "bcryptjs": "^3.0.3",
-    "next": "16.3.2",
+    "next": "16.5.3",
     "next-auth": "^5.0.0-beta.32",
     "prisma": "^6.19.3",
     "puppeteer-core": "^25.8.0",
@@ -28,7 +28,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.3.2",
+    "eslint-config-next": "16.5.3",
     "puppeteer": "^25.8.0",
     "tsx": "^4.23.12",
     "typescript": "^5",
@@ -43,6 +43,6 @@
     "@prisma/client@6.19.3": true,
     "prisma@6.19.3": true,
     "@prisma/engines@6.19.3": true,
-    "puppeteer@25.8.0": true
+    "puppeteer@25.19.0": true
   }
 }
